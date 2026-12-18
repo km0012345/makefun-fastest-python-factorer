@@ -69,10 +69,8 @@ def pollard_brent(n):
                     lim = 128
                 for _ in range(lim):
                     y = (y * y + c) % n
-                    diff = x - y
-                    if diff < 0:
-                        diff = -diff
-                    q = (q * diff) % n
+                    # Sign of the difference is irrelevant for the gcd.
+                    q = (q * (x - y)) % n
                 g = gcd(q, n)
                 k += 128
             r <<= 1
@@ -81,10 +79,7 @@ def pollard_brent(n):
             g = 1
             while g == 1:
                 ys = (ys * ys + c) % n
-                diff = x - ys
-                if diff < 0:
-                    diff = -diff
-                g = gcd(diff, n)
+                g = gcd(x - ys, n)
             if g == n:
                 c += 1
                 continue
